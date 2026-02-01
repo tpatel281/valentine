@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #ffd6e8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 550px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            color: #ff4d88;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yes {
+            background: #ff4d88;
+            color: white;
+            margin-right: 15px;
+        }
+
+        #yes:hover {
+            transform: scale(1.1);
+        }
+
+        #no {
+            background: #ddd;
+            position: absolute;
+        }
+
+        /* After YES screen */
+        .love-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            animation: fadeIn 1s ease;
+        }
+
+        .love-screen h2 {
+            color: #ff4d88;
+        }
+
+        .love-screen img {
+            width: 100%;
+            max-width: 260px;
+            border-radius: 20px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="card">
+        <h1 id="question">Will you be my Valentine, Purvi? 💖</h1>
+
+        <div class="buttons" id="buttons">
+            <button id="yes">YES ❤️</button>
+            <button id="no">NO 💔</button>
+        </div>
+
+        <div class="love-screen" id="loveScreen">
+            <h2>You just made me the happiest 😍🎆</h2>
+            <img src="https://www.bing.com/th/id/OGC.eb884277a5fd501aacffcdd54b12200d?o=7&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia1.tenor.com%2fimages%2feb884277a5fd501aacffcdd54b12200d%2ftenor.gif%3fitemid%3d15522289&ehk=0UaQPUHQ6idQZot%2bGVdpuvdJRkzBbWBC1e3aJe8KIkA%3d"
+                alt="Cute Love GIF">
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("no");
+        const yesBtn = document.getElementById("yes");
+        const buttons = document.getElementById("buttons");
+        const question = document.getElementById("question");
+        const loveScreen = document.getElementById("loveScreen");
+
+        noBtn.addEventListener("mouseover", () => {
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 200 - 100;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        yesBtn.addEventListener("click", () => {
+            question.style.display = "none";
+            buttons.style.display = "none";
+            loveScreen.style.display = "flex";
+        });
+    </script>
+
+</body>
+
+</html>
